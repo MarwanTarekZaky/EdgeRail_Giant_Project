@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(DiagCLI CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_library(diag src/isotp.cpp src/uds_client.cpp src/csv.cpp)
+target_include_directories(diag PUBLIC include)
+add_executable(diagcli src/main.cpp)
+target_link_libraries(diagcli diag)
